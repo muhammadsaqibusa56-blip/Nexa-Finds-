@@ -311,7 +311,31 @@ h1,h2,h3{font-weight:700;letter-spacing:-.01em}
   .timer div{width:60px}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
-
+/* Premium product card */
+.prod-grid{grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:28px}
+.card{position:relative;border-radius:24px;box-shadow:0 10px 30px rgba(20,47,168,.08);transition:transform .4s,box-shadow .4s,border-color .4s}
+.card:hover{transform:translateY(-10px);border-color:var(--gold);box-shadow:0 26px 50px rgba(20,47,168,.18)}
+.thumb{aspect-ratio:4/5}
+.thumb img{object-position:center top}
+.card .body{padding:18px 20px 20px}
+.cat-tag{display:inline-block;padding:4px 12px;border-radius:99px;background:rgba(201,162,74,.15);color:#8a6a1c;font-size:.74rem;font-weight:700;letter-spacing:.04em}
+[data-theme="dark"] .cat-tag{color:var(--gold-l)}
+.card .body h3{font-size:1.65rem;line-height:1.15;margin:12px 0 8px}
+.card .body p{font-size:.93rem;line-height:1.65;margin-bottom:18px}
+.shop{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;padding:14px;border-radius:99px;background:linear-gradient(135deg,var(--gold-l),var(--gold));color:#111;font-weight:700;font-size:.95rem;letter-spacing:.02em;box-shadow:0 8px 20px rgba(201,162,74,.35);transition:transform .3s,box-shadow .3s}
+.shop::before{content:"";position:absolute;top:0;left:-80%;width:50%;height:100%;background:linear-gradient(120deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);transition:left .6s}
+.card:hover .shop,.shop:hover{background:linear-gradient(135deg,var(--gold-l),var(--gold));color:#111;transform:translateY(-2px);box-shadow:0 12px 26px rgba(201,162,74,.5)}
+.card:hover .shop::before,.shop:hover::before{left:130%}
+.ring-core{overflow:hidden;padding:0;background:#000;border:3px solid var(--gold);box-shadow:0 20px 60px rgba(201,162,74,.4)}
+.ring-core img{width:100%;height:100%;object-fit:cover;object-position:center;display:block}
+.hero-visual{height:470px}
+.ring{width:400px;height:400px}
+.ring-core{width:290px;height:290px}
+.f1{top:50px;right:-10px}
+.f2{bottom:80px;left:-20px}
+.f3{bottom:10px;right:10px}
+@media(max-width:980px){.ring{width:340px;height:340px}.ring-core{width:245px;height:245px}}
+@media(max-width:560px){.ring{width:280px;height:280px}.ring-core{width:205px;height:205px}.f2{left:0}.f1{right:0}}
 </style>
 </head>
 <body>
@@ -387,7 +411,7 @@ h1,h2,h3{font-weight:700;letter-spacing:-.01em}
       <div class="glass float f1"><svg class="ico"><use href="#i-tech"/></svg><span>Tech<br><small>Smart gadgets</small></span></div>
       <div class="glass float f2"><svg class="ico"><use href="#i-beauty"/></svg><span>Beauty<br><small>Glow essentials</small></span></div>
       <div class="glass float f3"><svg class="ico"><use href="#i-home"/></svg><span>Home<br><small>Modern living</small></span></div>
-      <div class="ring"><div class="ring-core">N</div></div>
+      <div class="ring-core"><img src="logo.png" alt="Nexa Finds logo"></div>
     </div>
   </div>
 </section>
@@ -414,14 +438,14 @@ h1,h2,h3{font-weight:700;letter-spacing:-.01em}
 
       <!-- ===== PRODUCT CARD (copy this whole block for every new Pinterest pin) ===== -->
       <article class="card" data-cat="Kitchen">
-        <a class="thumb" href="AFFILIATE_LINK_YAHAN" target="_blank" rel="noopener sponsored">
-          <img src="IMAGE_LINK_YAHAN.jpg" alt="Product ka naam" loading="lazy" onerror="this.style.display='none'">
+        <a class="thumb" href="https://link.amazon/B0axdGKDz" target="_blank" rel="noopener sponsored">
+          <img src="amber-glasses.jpg" alt="Amber ribbed wine glasses set of 4" loading="lazy" onerror="this.style.display='none'">
         </a>
         <div class="body">
           <span class="cat-tag">Kitchen</span>
-          <h3>Product ka naam</h3>
-          <p>Product ke baare mein ek ya do line likhein.</p>
-          <a class="shop" href="AFFILIATE_LINK_YAHAN" target="_blank" rel="noopener sponsored">Shop Now</a>
+          <h3>Amber Wine Glasses Set of 4</h3>
+          <p>Warm amber stemmed glasses for holiday dinners, cocktail nights and gifting.</p>
+          <a class="shop" href="https://link.amazon/B0axdGKDz" target="_blank" rel="noopener sponsored">Shop Now</a>
         </div>
       </article>
       <!-- ===== END OF CARD ===== -->
@@ -456,9 +480,8 @@ h1,h2,h3{font-weight:700;letter-spacing:-.01em}
         </div>
       </div>
       <div class="deal-list">
-        <a href="#" class="deal-item glass"><span class="off">-35%</span><div><h3>Smart Home Starter Kit</h3><p>Lighting, plug and sensor bundle</p></div><strong>$64</strong></a>
-        <a href="#" class="deal-item glass"><span class="off">-28%</span><div><h3>Premium Cookware Set</h3><p>10-piece non-stick collection</p></div><strong>$89</strong></a>
-        <a href="#" class="deal-item glass"><span class="off">-40%</span><div><h3>Glow Skincare Trio</h3><p>Cleanser, serum and moisturiser</p></div><strong>$39</strong></a>
+      
+        <a href="https://link.amazon/B0h9tdPa2" target="_blank" rel="noopener sponsored" class="deal-item glass"><span class="off">Top Pick</span><div><h3>Amber Wine Glasses Set of 4</h3><p>Holiday table favourite</p></div><strong>View Deal</strong></a>
       </div>
     </div>
   </div>
@@ -519,7 +542,7 @@ h1,h2,h3{font-weight:700;letter-spacing:-.01em}
       <div class="socials">
         <a class="soc fb" href="#" target="_blank" rel="noopener" aria-label="NexaFind on Facebook"><svg class="ico"><use href="#i-fb"/></svg></a>
         <a class="soc ig" href="#" target="_blank" rel="noopener" aria-label="NexaFind on Instagram"><svg class="ico"><use href="#i-ig"/></svg></a>
-        <a class="soc pt" href="#" target="_blank" rel="noopener" aria-label="NexaFind on Pinterest"><svg class="ico"><use href="#i-pt"/></svg></a>
+        <a class="soc pt" href="https://www.pinterest.com/officialnexa/" target="_blank" rel="noopener" aria-label="NexaFind on Pinterest"><svg class="ico"><use href="#i-pt"/></svg></a>
       </div>
     </div>
   </div>
