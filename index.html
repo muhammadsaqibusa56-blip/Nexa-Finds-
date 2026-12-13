@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NexaFind – Smart Products. Better Choices.</title>
+<meta name="description" content="NexaFind curates the best products across home, kitchen, fashion, beauty, technology and lifestyle.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --blue:#1d3fd8; --blue-d:#142fa8; --gold:#c9a24a; --gold-l:#e6c876;
+  --bg:#ffffff; --bg-alt:#f3f5fb; --text:#0b0d14; --muted:#5a6175;
+  --glass:rgba(255,255,255,.62); --glass-b:rgba(29,63,216,.14); --shadow:0 12px 40px rgba(20,47,168,.12);
+  --r:20px; --font-d:'Cormorant Garamond',Georgia,serif; --font-b:'Manrope',system-ui,sans-serif;
+}
+[data-theme="dark"]{
+  --bg:#07080d; --bg-alt:#0d0f18; --text:#f4f5fa; --muted:#a0a6ba;
+  --glass:rgba(255,255,255,.06); --glass-b:rgba(201,162,74,.22); --shadow:0 12px 40px rgba(0,0,0,.5);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{font-family:var(--font-b);background:var(--bg);color:var(--text);line-height:1.65;transition:background .3s,color .3s;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+ul{list-style:none}
+button,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.ico{width:22px;height:22px;flex:none}
+.container{width:min(1180px,92%);margin-inline:auto}
+.narrow{width:min(800px,92%)}
+h1,h2,h3{font-family:var(--font-d);line-height:1.1;font-weight:600}
+h2{font-size:clamp(2rem,4vw,3rem)}
+.section{padding:96px 0}
+.alt{background:var(--bg-alt)}
+.head{text-align:center;margin-bottom:48px}
+.head p{color:var(--muted);margin-top:10px}
+.glass{background:var(--glass);border:1px solid var(--glass-b);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-radius:var(--r);box-shadow:var(--shadow)}
+
+/* Loader */
+#loader{position:fixed;inset:0;z-index:999;background:#07080d;display:grid;place-content:center;justify-items:center;gap:16px;transition:opacity .6s,visibility .6s}
+#loader.done{opacity:0;visibility:hidden}
+#loader p{color:var(--gold-l);font-family:var(--font-d);font-size:1.6rem;letter-spacing:.15em}
+.loader-mark{width:72px;height:72px;border-radius:50%;border:2px solid rgba(201,162,74,.25);border-top-color:var(--gold);animation:spin 1s linear infinite;display:grid;place-items:center}
+.loader-mark span{color:#fff;font:700 1.6rem var(--font-d);animation:spin 1s linear infinite reverse}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* Navbar */
+#navbar{position:fixed;top:0;left:0;right:0;z-index:100;transition:.3s}
+#navbar.stuck{background:var(--glass);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-bottom:1px solid var(--glass-b);box-shadow:var(--shadow)}
+.nav{display:flex;align-items:center;gap:20px;height:72px}
+.logo{font:600 1.7rem var(--font-d);letter-spacing:.02em}
+.logo b{color:var(--gold);font-weight:700}
+.nav-links{display:flex;gap:22px;margin-left:auto}
+.nav-links a{font-size:.92rem;font-weight:500;color:var(--muted);position:relative;transition:color .2s}
+.nav-links a::after{content:"";position:absolute;left:0;bottom:-4px;height:2px;width:0;background:var(--gold);transition:width .25s}
+.nav-links a:hover,.nav-links a.active{color:var(--text)}
+.nav-links a:hover::after,.nav-links a.active::after{width:100%}
+.search{display:flex;align-items:center;gap:8px;padding:0 14px;height:42px;border-radius:99px;background:var(--glass);border:1px solid var(--glass-b);width:220px}
+.search input{background:none;border:0;outline:0;width:100%;font-size:.9rem}
+.icon-btn{width:42px;height:42px;border-radius:50%;border:1px solid var(--glass-b);background:var(--glass);cursor:pointer;display:grid;place-items:center;transition:.25s}
+.icon-btn:hover{background:var(--gold);color:#000;transform:rotate(15deg)}
+.menu-btn{display:none}
+
+/* Black navbar (both themes) */
+#navbar,#navbar.stuck{background:#000;backdrop-filter:none;-webkit-backdrop-filter:none;border-bottom:1px solid rgba(201,162,74,.35);box-shadow:0 6px 24px rgba(0,0,0,.35)}
+#navbar .logo{color:#fff}
+#navbar .nav-links a{color:#c9cddb}
+#navbar .nav-links a:hover,#navbar .nav-links a.active{color:var(--gold-l)}
+#navbar .search{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.18);color:#fff}
+#navbar .search input{color:#fff}
+#navbar .search input::placeholder{color:#9aa0b4}
+#navbar .icon-btn{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.18);color:#fff}
+#navbar .icon-btn:hover{background:var(--gold);color:#000}
+@media(max-width:980px){#navbar .nav-links{background:#000;border-bottom:1px solid rgba(201,162,74,.35)}}
+
+/* Stylish header */
+.announce{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;max-height:44px;overflow:hidden;padding:8px 5%;font-size:.8rem;font-weight:600;color:#111;background:linear-gradient(90deg,#a8812f,var(--gold-l),#a8812f);background-size:200% 100%;animation:shine 8s linear infinite;transition:max-height .35s,padding .35s}
+.announce .ico{width:15px;height:15px}
+.announce a{text-decoration:underline;text-underline-offset:3px}
+#navbar.stuck .announce{max-height:0;padding-block:0}
+@keyframes shine{to{background-position:-200% 0}}
+#navbar .logo{display:flex;align-items:center;gap:10px}
+.logo-mark{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:linear-gradient(135deg,var(--gold-l),var(--gold));color:#111;font:700 1.4rem var(--font-d);box-shadow:0 0 0 3px rgba(201,162,74,.22);transition:transform .35s}
+#navbar .logo:hover .logo-mark{transform:rotate(-8deg) scale(1.08)}
+#navbar .logo b{background:linear-gradient(135deg,var(--gold-l),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+#navbar .nav-links{gap:4px}
+#navbar .nav-links a{padding:8px 14px;border-radius:99px;transition:background .25s,color .25s}
+#navbar .nav-links a::after{display:none}
+#navbar .nav-links a:hover{background:rgba(255,255,255,.08)}
+#navbar .nav-links a.active{background:rgba(201,162,74,.16);color:var(--gold-l);box-shadow:inset 0 0 0 1px rgba(201,162,74,.45)}
+#navbar .search{transition:width .3s,border-color .3s,box-shadow .3s}
+.nav-cta{padding:10px 22px;border-radius:99px;font-weight:700;font-size:.88rem;white-space:nowrap;color:#111;background:linear-gradient(135deg,var(--gold-l),var(--gold));box-shadow:0 6px 18px rgba(201,162,74,.35);transition:transform .25s,box-shadow .25s}
+.nav-cta:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(201,162,74,.5)}
+@media(min-width:1081px){#navbar .search:focus-within{width:250px;border-color:var(--gold);box-shadow:0 0 0 4px rgba(201,162,74,.18)}}
+@media(min-width:1081px) and (max-width:1240px){.nav-cta{display:none}#navbar .search{width:150px}#navbar .nav-links a{padding:8px 10px}}
+@media(max-width:1080px){
+  .menu-btn{display:grid}
+  #navbar .search{margin-left:auto}
+  #navbar .nav-links{position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;margin:0;background:#000;border-bottom:1px solid rgba(201,162,74,.35);max-height:0;overflow:hidden;transition:max-height .35s}
+  #navbar .nav-links.open{max-height:460px}
+  #navbar .nav-links a{display:block;padding:14px 5%;border-radius:0}
+  #navbar .nav-links a.active{box-shadow:none;border-left:3px solid var(--gold)}
+}
+@media(max-width:560px){.nav-cta{display:none}.announce a{display:none}}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:14px 30px;border-radius:99px;border:0;font-weight:600;cursor:pointer;transition:transform .25s,box-shadow .25s,background .25s}
+.btn:hover{transform:translateY(-3px)}
+.btn-gold{background:linear-gradient(135deg,var(--gold-l),var(--gold));color:#111;box-shadow:0 8px 24px rgba(201,162,74,.4)}
+.btn-blue{background:var(--blue);color:#fff;box-shadow:0 8px 24px rgba(29,63,216,.35)}
+.btn-blue:hover{background:var(--blue-d)}
+.btn-ghost{border:1.5px solid var(--text);background:transparent}
+.btn-ghost:hover{background:var(--text);color:var(--bg)}
+
+/* Hero */
+.hero{position:relative;padding:150px 0 100px;overflow:hidden;background:radial-gradient(circle at 80% 20%,rgba(29,63,216,.14),transparent 55%),var(--bg)}
+.orb{position:absolute;border-radius:50%;filter:blur(70px);opacity:.45;pointer-events:none}
+.o1{width:320px;height:320px;background:var(--blue);top:-80px;left:-80px}
+.o2{width:260px;height:260px;background:var(--gold);bottom:-60px;right:10%}
+.hero-grid{position:relative;display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
+.pill{display:inline-block;padding:7px 16px;border-radius:99px;font-size:.82rem;font-weight:600;background:rgba(29,63,216,.1);color:var(--blue);border:1px solid rgba(29,63,216,.25)}
+[data-theme="dark"] .pill{color:var(--gold-l);background:rgba(201,162,74,.1);border-color:rgba(201,162,74,.3)}
+.pill.gold{color:#8a6a1c;background:rgba(201,162,74,.15);border-color:rgba(201,162,74,.4)}
+.hero h1{font-size:clamp(3rem,7vw,5.6rem);margin:20px 0;animation:rise .9s .7s both}
+.hero-copy>*{animation:rise .8s .6s both}
+.hero-copy p{max-width:520px;color:var(--muted);font-size:1.08rem}
+.hero-cta{display:flex;gap:14px;flex-wrap:wrap;margin:32px 0}
+.stats{display:flex;gap:36px;flex-wrap:wrap;margin-top:12px}
+.stats dt{font:700 2rem var(--font-d);color:var(--gold)}
+.stats dd{font-size:.85rem;color:var(--muted)}
+@keyframes rise{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+.hero-visual{position:relative;height:420px;display:grid;place-items:center}
+.ring{width:300px;height:300px;border-radius:50%;border:1.5px dashed var(--gold);display:grid;place-items:center;animation:spin 40s linear infinite}
+.ring-core{width:190px;height:190px;border-radius:50%;background:linear-gradient(145deg,var(--blue),#0a1a6b);color:var(--gold-l);font:600 6rem var(--font-d);display:grid;place-items:center;box-shadow:0 20px 60px rgba(29,63,216,.5);animation:spin 40s linear infinite reverse}
+.float{position:absolute;display:flex;align-items:center;gap:12px;padding:14px 20px;font-weight:600;line-height:1.3;animation:bob 5s ease-in-out infinite}
+.float small{font-weight:400;color:var(--muted)}
+.float .ico{color:var(--gold);width:28px;height:28px}
+.f1{top:20px;right:0}.f2{bottom:60px;left:-10px;animation-delay:-1.5s}.f3{bottom:0;right:30px;animation-delay:-3s}
+@keyframes bob{50%{transform:translateY(-14px)}}
+
+/* Categories */
+.cat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:20px}
+.cat{padding:30px 20px;text-align:center;transition:transform .3s,border-color .3s}
+.cat .ico{width:40px;height:40px;color:var(--blue);margin-bottom:14px;transition:.3s}
+[data-theme="dark"] .cat .ico{color:var(--gold)}
+.cat h3{font-size:1.5rem}
+.cat p{font-size:.85rem;color:var(--muted)}
+.cat:hover{transform:translateY(-8px);border-color:var(--gold)}
+.cat:hover .ico{color:var(--gold);transform:scale(1.15)}
+
+/* Products */
+.filters{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-bottom:36px}
+.chip{padding:9px 20px;border-radius:99px;border:1px solid var(--glass-b);background:var(--glass);cursor:pointer;font-size:.88rem;font-weight:600;transition:.25s}
+.chip:hover{border-color:var(--gold)}
+.chip.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.prod-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:24px}
+.card{background:var(--bg);border:1px solid var(--glass-b);border-radius:var(--r);overflow:hidden;transition:transform .35s,box-shadow .35s;animation:rise .5s both}
+.card:hover{transform:translateY(-8px);box-shadow:var(--shadow);border-color:var(--gold)}
+.thumb{height:180px;display:grid;place-items:center;position:relative;color:#fff;overflow:hidden}
+.thumb .ico{width:64px;height:64px;transition:transform .4s}
+.card:hover .thumb .ico{transform:scale(1.2) rotate(-6deg)}
+.badge{position:absolute;top:12px;left:12px;padding:4px 12px;border-radius:99px;background:rgba(0,0,0,.45);backdrop-filter:blur(8px);font-size:.74rem;font-weight:600}
+.body{padding:20px}
+.cat-tag{font-size:.78rem;color:var(--gold);font-weight:700}
+.body h3{font-size:1.4rem;margin:4px 0 6px}
+.body p{font-size:.88rem;color:var(--muted);margin-bottom:14px}
+.row{display:flex;align-items:center;justify-content:space-between}
+.rating{display:flex;align-items:center;gap:4px;font-size:.85rem;font-weight:600}
+.rating .ico{width:16px;height:16px;color:var(--gold)}
+.price{font-weight:700;font-size:1.1rem}
+.shop{display:block;text-align:center;margin-top:14px;padding:11px;border-radius:12px;background:var(--text);color:var(--bg);font-weight:600;font-size:.9rem;transition:.25s}
+.card:hover .shop,.shop:hover{background:var(--blue);color:#fff}
+.empty{text-align:center;color:var(--muted);padding:40px 0}
+
+/* Why */
+.why-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:22px}
+.why{padding:32px 26px;transition:transform .3s}
+.why:hover{transform:translateY(-6px)}
+.why .ico{width:34px;height:34px;color:var(--gold);margin-bottom:16px}
+.why h3{font-size:1.5rem;margin-bottom:8px}
+.why p{color:var(--muted);font-size:.92rem}
+
+/* Deals */
+.deal{display:grid;grid-template-columns:1fr 1.2fr;gap:48px;align-items:center;padding:56px;border-radius:28px;background:linear-gradient(135deg,#0a1a6b,var(--blue) 60%,#07080d);color:#fff;position:relative;overflow:hidden}
+.deal h2{margin:14px 0 8px}
+.deal-copy p{opacity:.8}
+.timer{display:flex;gap:12px;margin-top:26px}
+.timer div{width:70px;padding:12px 0;text-align:center;border-radius:14px;background:rgba(255,255,255,.1);border:1px solid rgba(230,200,118,.4)}
+.timer b{display:block;font:700 1.7rem var(--font-d);color:var(--gold-l)}
+.timer small{font-size:.7rem;opacity:.75}
+.deal-list{display:grid;gap:14px}
+.deal-item{display:flex;align-items:center;gap:16px;padding:18px 22px;background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.2);transition:transform .3s}
+.deal-item:hover{transform:translateX(8px);border-color:var(--gold-l)}
+.deal-item div{flex:1}
+.deal-item h3{font-size:1.3rem}
+.deal-item p{font-size:.82rem;opacity:.75}
+.off{background:var(--gold);color:#111;font-weight:700;font-size:.82rem;padding:6px 12px;border-radius:99px}
+.deal-item strong{font:700 1.5rem var(--font-d);color:var(--gold-l)}
+
+/* Reviews */
+.rev-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px}
+.rev{padding:30px}
+.stars{display:flex;gap:3px;color:var(--gold);margin-bottom:14px}
+.stars .ico{width:18px;height:18px}
+.rev blockquote{font:500 1.3rem/1.4 var(--font-d);margin-bottom:22px}
+.rev figcaption{display:flex;flex-wrap:wrap;align-items:center;gap:12px;font-weight:600;font-size:.92rem}
+.rev small{width:100%;margin-left:56px;margin-top:-14px;color:var(--muted);font-weight:400}
+.av{width:44px;height:44px;border-radius:50%;background:var(--blue);color:var(--gold-l);display:grid;place-items:center;font:700 1.2rem var(--font-d)}
+
+/* FAQ */
+.faq-item{border:1px solid var(--glass-b);border-radius:16px;margin-bottom:12px;background:var(--glass);overflow:hidden}
+.faq-q{width:100%;display:flex;justify-content:space-between;align-items:center;padding:20px 24px;background:none;border:0;cursor:pointer;font-weight:600;text-align:left}
+.faq-q .ico{color:var(--gold);transition:transform .3s}
+.faq-item.open .faq-q .ico{transform:rotate(135deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .35s}
+.faq-a p{padding:0 24px 22px;color:var(--muted)}
+
+/* Contact */
+.contact-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:56px;align-items:center}
+.lead{color:var(--muted);margin:14px 0 24px;max-width:420px}
+.mail{display:flex;align-items:center;gap:10px;font-weight:600;color:var(--blue)}
+[data-theme="dark"] .mail{color:var(--gold-l)}
+.form{padding:34px;display:grid;gap:18px}
+.form label{display:grid;gap:6px;font-size:.88rem;font-weight:600}
+.form input,.form textarea{padding:13px 16px;border-radius:12px;border:1px solid var(--glass-b);background:var(--bg);outline:0;resize:vertical;transition:border-color .2s}
+.form input:focus,.form textarea:focus{border-color:var(--gold)}
+.form .err{border-color:#d33}
+.form-msg{font-size:.9rem;min-height:1.2em}
+
+/* Footer */
+.footer{background:#07080d;color:#c9cddb;padding:70px 0 0}
+.footer .logo{color:#fff}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.4fr;gap:36px;padding-bottom:44px}
+.foot-grid h4{color:#fff;font-family:var(--font-d);font-size:1.25rem;margin-bottom:12px}
+.foot-grid a:not(.logo){display:block;padding:4px 0;font-size:.92rem;transition:color .2s,padding .2s}
+.foot-grid a:not(.logo):hover{color:var(--gold-l);padding-left:6px}
+.foot-grid p{font-size:.9rem;margin-top:8px}
+.copy{border-top:1px solid rgba(255,255,255,.1);padding:22px 0;font-size:.85rem;text-align:center}
+
+/* Footer design */
+.footer{position:relative;overflow:hidden;padding-top:80px;background:radial-gradient(circle at 90% 100%,rgba(201,162,74,.14),transparent 45%),radial-gradient(circle at 5% 0%,rgba(29,63,216,.22),transparent 40%),#000}
+.footer::before{content:"";position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--blue),var(--gold-l),var(--blue))}
+.footer .logo{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.follow{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;padding:30px 36px;margin-bottom:56px;border-radius:24px;background:linear-gradient(135deg,rgba(29,63,216,.38),rgba(201,162,74,.12));border:1px solid rgba(201,162,74,.3);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.follow h3{color:#fff;font-size:1.9rem}
+.follow p{opacity:.75;font-size:.92rem}
+.socials{display:flex;gap:12px}
+.soc{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;color:#fff;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.22);transition:transform .3s,background .3s,border-color .3s,box-shadow .3s}
+.soc:hover{transform:translateY(-5px);border-color:transparent;box-shadow:0 10px 24px rgba(0,0,0,.5)}
+.soc.fb:hover{background:#1877f2}
+.soc.ig:hover{background:linear-gradient(45deg,#f9ce34,#ee2a7b,#6228d7)}
+.soc.pt:hover{background:#e60023}
+.foot-grid h4::after{content:"";display:block;width:30px;height:2px;margin-top:8px;background:var(--gold)}
+.foot-grid p{max-width:300px;line-height:1.7}
+.footer .copy{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+.footer .copy a{color:var(--gold-l);font-weight:600}
+.footer .copy a:hover{text-decoration:underline}
+@media(max-width:560px){.follow{padding:26px 22px;justify-content:center;text-align:center}.footer .copy{justify-content:center}}
+
+/* Typography polish and nav text fixes */
+body{font-size:16.5px;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+h1,h2,h3{font-weight:700;letter-spacing:-.01em}
+.hero h1{line-height:1.02;letter-spacing:-.02em}
+.hero-copy p{font-size:1.14rem;line-height:1.75;max-width:540px}
+.head h2{margin-bottom:6px}
+.head p{font-size:1.06rem;max-width:520px;margin-inline:auto}
+.body p,.why p,.faq-a p,.lead{line-height:1.7}
+.body h3{font-weight:700}
+#navbar .logo,.footer .logo{gap:0}
+.logo-mark{margin-right:10px}
+#navbar .logo{font-size:1.75rem;font-weight:700;letter-spacing:.01em}
+#navbar .nav-links a{white-space:nowrap;font-size:.94rem;font-weight:600;letter-spacing:.01em;color:#e6e9f4}
+#navbar .nav-links a:hover,#navbar .nav-links a.active{color:var(--gold-l)}
+#navbar .search input{font-size:.92rem;font-weight:500}
+.nav-cta{font-size:.92rem;letter-spacing:.01em}
+@media(min-width:1241px) and (max-width:1320px){.nav-cta{display:none}}
+
+/* Image product cards */
+.thumb{display:block;height:auto;aspect-ratio:4/5;background:linear-gradient(135deg,var(--blue),#0a1a6b)}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
+.card:hover .thumb img{transform:scale(1.06)}
+.card[hidden]{display:none}
+
+/* Scroll to top + reveal */
+.to-top{position:fixed;right:22px;bottom:22px;width:48px;height:48px;border-radius:50%;border:0;background:var(--gold);color:#111;cursor:pointer;display:grid;place-items:center;box-shadow:0 8px 24px rgba(201,162,74,.5);opacity:0;visibility:hidden;transform:translateY(16px);transition:.3s;z-index:90}
+.to-top.show{opacity:1;visibility:visible;transform:none}
+.to-top:hover{background:var(--blue);color:#fff}
+.reveal{opacity:0;transform:translateY(34px);transition:opacity .7s,transform .7s}
+.reveal.in{opacity:1;transform:none}
+
+/* Responsive */
+@media(max-width:980px){
+  .hero-grid,.deal,.contact-grid{grid-template-columns:1fr}
+  .hero-visual{height:340px}
+  .deal{padding:36px 26px}
+  .foot-grid{grid-template-columns:1fr 1fr}
+  .menu-btn{display:grid}
+  .nav-links{position:absolute;top:72px;left:0;right:0;flex-direction:column;gap:0;margin:0;background:var(--bg);border-bottom:1px solid var(--glass-b);max-height:0;overflow:hidden;transition:max-height .35s}
+  .nav-links.open{max-height:420px}
+  .nav-links a{display:block;padding:14px 5%}
+  .search{margin-left:auto;width:170px}
+}
+@media(max-width:560px){
+  .section{padding:70px 0}
+  .nav{gap:10px}
+  .search{width:auto;flex:1;min-width:0}
+  .logo{font-size:1.45rem}
+  .foot-grid{grid-template-columns:1fr}
+  .f2{left:0}.ring{width:240px;height:240px}.ring-core{width:150px;height:150px;font-size:4.5rem}
+  .timer div{width:60px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+  <symbol id="i-kitchen" viewBox="0 0 24 24"><path d="M7 3v8M5 3v5a2 2 0 0 0 4 0V3M7 11v10M17 21V3c-2 1-3 4-3 8h3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-fashion" viewBox="0 0 24 24"><path d="M5 8h14l1 13H4zM9 8V6a3 3 0 0 1 6 0v2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+  <symbol id="i-beauty" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+  <symbol id="i-tech" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-life" viewBox="0 0 24 24"><path d="M12 21s-8-5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 6-8 11-8 11z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M16.5 16.5L21 21" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+  <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z" fill="currentColor"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z M8.5 12l2.5 2.5L16 9.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+  <symbol id="i-tag" viewBox="0 0 24 24"><path d="M3 12V4h8l10 10-8 8z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="7.5" cy="8.5" r="1.3" fill="currentColor"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18" fill="none" stroke="currentColor" stroke-width="1.6"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 7l9 6 9-6" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+</svg>
+
+<div id="loader" role="status" aria-label="Loading">
+  <div class="loader-mark"><span>N</span></div>
+  <p>NexaFind</p>
+</div>
+
+<header id="navbar">
+  <div class="announce"><svg class="ico"><use href="#i-beauty"/></svg>New finds added every week. Browse free, shop smart.<a href="#deals">See today's deals</a></div>
+  <nav class="nav container" aria-label="Main">
+    <a href="#home" class="logo"><span class="logo-mark">N</span>Nexa<b>Find</b></a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#categories">Categories</a></li>
+      <li><a href="#trending">Trending</a></li>
+      <li><a href="#why">Why Us</a></li>
+      <li><a href="#deals">Deals</a></li>
+      <li><a href="#reviews">Reviews</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <form class="search" id="searchForm" role="search">
+      <svg class="ico"><use href="#i-search"/></svg>
+      <input type="search" id="searchInput" placeholder="Search products…" aria-label="Search products" autocomplete="off">
+    </form>
+    <button class="icon-btn" id="themeToggle" aria-label="Toggle dark mode"><svg class="ico"><use href="#i-moon" id="themeIcon"/></svg></button>
+    <a href="#deals" class="nav-cta">Hot Deals</a>
+    <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false"><svg class="ico"><use href="#i-menu"/></svg></button>
+  </nav>
+</header>
+
+<main>
+<section class="hero" id="home">
+  <div class="orb o1"></div><div class="orb o2"></div>
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <span class="pill">Curated picks, updated weekly</span>
+      <h1>Smart Products.<br>Better Choices.</h1>
+      <p>Discover quality products for your home, kitchen, wardrobe, skincare and tech, carefully chosen and honestly described. Spend less time searching and more time enjoying what you find.</p>
+      <div class="hero-cta">
+        <a href="#trending" class="btn btn-gold">Explore Products</a>
+        <a href="#deals" class="btn btn-ghost">See Deals</a>
+      </div>
+      <dl class="stats">
+        <div><dt>6</dt><dd>Categories</dd></div>
+        <div><dt>500+</dt><dd>Curated finds</dd></div>
+        <div><dt>4.9/5</dt><dd>Reader rating</dd></div>
+      </dl>
+    </div>
+    <div class="hero-visual" aria-hidden="true">
+      <div class="glass float f1"><svg class="ico"><use href="#i-tech"/></svg><span>Tech<br><small>Smart gadgets</small></span></div>
+      <div class="glass float f2"><svg class="ico"><use href="#i-beauty"/></svg><span>Beauty<br><small>Glow essentials</small></span></div>
+      <div class="glass float f3"><svg class="ico"><use href="#i-home"/></svg><span>Home<br><small>Modern living</small></span></div>
+      <div class="ring"><div class="ring-core">N</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="categories">
+  <div class="container">
+    <div class="head"><h2>Featured Categories</h2><p>Find exactly what you need, organised the way you shop.</p></div>
+    <div class="cat-grid">
+      <a href="#trending" class="cat glass reveal" data-cat="Home"><svg class="ico"><use href="#i-home"/></svg><h3>Home</h3><p>Decor and comfort</p></a>
+      <a href="#trending" class="cat glass reveal" data-cat="Kitchen"><svg class="ico"><use href="#i-kitchen"/></svg><h3>Kitchen</h3><p>Tools that cook better</p></a>
+      <a href="#trending" class="cat glass reveal" data-cat="Fashion"><svg class="ico"><use href="#i-fashion"/></svg><h3>Fashion</h3><p>Style without the noise</p></a>
+      <a href="#trending" class="cat glass reveal" data-cat="Beauty"><svg class="ico"><use href="#i-beauty"/></svg><h3>Beauty</h3><p>Skin, hair and glow</p></a>
+      <a href="#trending" class="cat glass reveal" data-cat="Technology"><svg class="ico"><use href="#i-tech"/></svg><h3>Technology</h3><p>Useful smart devices</p></a>
+      <a href="#trending" class="cat glass reveal" data-cat="Lifestyle"><svg class="ico"><use href="#i-life"/></svg><h3>Lifestyle</h3><p>Daily upgrades</p></a>
+    </div>
+  </div>
+</section>
+
+<section class="section alt" id="trending">
+  <div class="container">
+    <div class="head"><h2>Trending Products</h2><p>What shoppers are viewing most right now.</p></div>
+    <div class="filters" id="filters"></div>
+    <div class="prod-grid" id="productGrid">
+
+      <!-- ===== PRODUCT CARD (copy this whole block for every new Pinterest pin) ===== -->
+      <article class="card" data-cat="Kitchen">
+        <a class="thumb" href="AFFILIATE_LINK_YAHAN" target="_blank" rel="noopener sponsored">
+          <img src="IMAGE_LINK_YAHAN.jpg" alt="Product ka naam" loading="lazy" onerror="this.style.display='none'">
+        </a>
+        <div class="body">
+          <span class="cat-tag">Kitchen</span>
+          <h3>Product ka naam</h3>
+          <p>Product ke baare mein ek ya do line likhein.</p>
+          <a class="shop" href="AFFILIATE_LINK_YAHAN" target="_blank" rel="noopener sponsored">Shop Now</a>
+        </div>
+      </article>
+      <!-- ===== END OF CARD ===== -->
+
+      <!-- NAYE CARDS IS LINE SE UPAR PASTE KAREIN -->
+    </div>
+    <p class="empty" id="emptyMsg" hidden>No products match your search. Try a different word or choose another category.</p>
+  </div>
+</section>
+
+<section class="section" id="why">
+  <div class="container">
+    <div class="head"><h2>Why Choose NexaFind</h2><p>A calmer, smarter way to discover products.</p></div>
+    <div class="why-grid">
+      <article class="why glass reveal"><svg class="ico"><use href="#i-shield"/></svg><h3>Carefully vetted</h3><p>Every product is reviewed for quality, value and real customer feedback before it is featured.</p></article>
+      <article class="why glass reveal"><svg class="ico"><use href="#i-bolt"/></svg><h3>Save time</h3><p>Skip endless scrolling. We compare options so you can decide with confidence.</p></article>
+      <article class="why glass reveal"><svg class="ico"><use href="#i-tag"/></svg><h3>Honest pricing</h3><p>We highlight genuine deals and never inflate prices to make a discount look bigger.</p></article>
+      <article class="why glass reveal"><svg class="ico"><use href="#i-globe"/></svg><h3>Global picks</h3><p>Trending finds from around the world, in one clean place.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="section alt" id="deals">
+  <div class="container">
+    <div class="deal">
+      <div class="deal-copy">
+        <span class="pill gold">Limited-time offers</span>
+        <h2>Featured Deals</h2>
+        <p>Hand-picked offers that are worth your attention. They end soon.</p>
+        <div class="timer" id="timer" aria-live="off">
+          <div><b id="tD">00</b><small>Days</small></div><div><b id="tH">00</b><small>Hrs</small></div><div><b id="tM">00</b><small>Min</small></div><div><b id="tS">00</b><small>Sec</small></div>
+        </div>
+      </div>
+      <div class="deal-list">
+        <a href="#" class="deal-item glass"><span class="off">-35%</span><div><h3>Smart Home Starter Kit</h3><p>Lighting, plug and sensor bundle</p></div><strong>$64</strong></a>
+        <a href="#" class="deal-item glass"><span class="off">-28%</span><div><h3>Premium Cookware Set</h3><p>10-piece non-stick collection</p></div><strong>$89</strong></a>
+        <a href="#" class="deal-item glass"><span class="off">-40%</span><div><h3>Glow Skincare Trio</h3><p>Cleanser, serum and moisturiser</p></div><strong>$39</strong></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="reviews">
+  <div class="container">
+    <div class="head"><h2>Customer Reviews</h2><p>Words from people who found their favourites here.</p></div>
+    <div class="rev-grid">
+      <figure class="rev glass reveal"><div class="stars" aria-label="5 stars"><svg class="ico"><use href="#i-star"/></svg><svg class="ico"><use href="#i-star"/></svg><svg class="ico"><use href="#i-star"/></svg><svg class="ico"><use href="#i-star"/></svg><svg class="ico"><use href="#i-star"/></svg></div><blockquote>I found a kitchen gadget I use every day in under five minutes. The picks are genuinely useful.</blockquote><figcaption><span class="av">A</span>Amelia R.<small>Verified shopper</small></figcaption></figure>
+      <figure class="rev glass reveal"><div class="stars" aria-label="5 stars"><svg class="ico"><use href="#i-star"/></svg><svg class="ico"><use href="#i-star"/></svg><svg class="ico"><use href="#i-star"/></svg><svg class="ico"><use href="#i-star"/></svg><svg class="ico"><use href="#i-star"/></svg></div><blockquote>Clean design, honest descriptions and no pressure. NexaFind is now my first stop before buying anything.</blockquote><figcaption><span class="av">D</span>Daniel K.<small>Verified shopper</small></figcaption></figure>
+      <figure class="rev glass reveal"><div class="stars" aria-label="5 stars"><svg class="ico"><use href="#i-star"/></svg><svg class="ico"><use href="#i-star"/></svg><svg class="ico"><use href="#i-star"/></svg><svg class="ico"><use href="#i-star"/></svg><svg class="ico"><use href="#i-star"/></svg></div><blockquote>The beauty section helped me pick a routine that actually works for my skin. Highly recommended.</blockquote><figcaption><span class="av">S</span>Sara M.<small>Verified shopper</small></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="section alt" id="faq">
+  <div class="container narrow">
+    <div class="head"><h2>Frequently Asked Questions</h2><p>Quick answers to common questions.</p></div>
+    <div class="faq">
+      <div class="faq-item"><button class="faq-q" aria-expanded="false">What is NexaFind?<svg class="ico"><use href="#i-plus"/></svg></button><div class="faq-a"><p>NexaFind is a product discovery website. We curate quality products across six categories and link you to where you can buy them.</p></div></div>
+      <div class="faq-item"><button class="faq-q" aria-expanded="false">Do I buy products on NexaFind?<svg class="ico"><use href="#i-plus"/></svg></button><div class="faq-a"><p>No. Product buttons take you to the seller's page, where you complete your purchase securely.</p></div></div>
+      <div class="faq-item"><button class="faq-q" aria-expanded="false">Does it cost anything to use?<svg class="ico"><use href="#i-plus"/></svg></button><div class="faq-a"><p>Browsing is completely free. We may earn a small commission from some links, at no extra cost to you.</p></div></div>
+      <div class="faq-item"><button class="faq-q" aria-expanded="false">How often are products updated?<svg class="ico"><use href="#i-plus"/></svg></button><div class="faq-a"><p>New finds and deals are added every week, and older items are checked regularly.</p></div></div>
+      <div class="faq-item"><button class="faq-q" aria-expanded="false">Can I suggest a product?<svg class="ico"><use href="#i-plus"/></svg></button><div class="faq-a"><p>Yes. Send us your idea through the contact form below and our team will take a look.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="contact">
+  <div class="container contact-grid">
+    <div>
+      <h2>Get in Touch</h2>
+      <p class="lead">Questions, partnerships or product ideas? We reply within two business days.</p>
+      <p class="mail"><svg class="ico"><use href="#i-mail"/></svg> hello@nexafind.com</p>
+    </div>
+    <form class="form glass" id="contactForm" novalidate>
+      <label>Name<input type="text" name="name" required autocomplete="name"></label>
+      <label>Email<input type="email" name="email" required autocomplete="email"></label>
+      <label>Message<textarea name="message" rows="4" required></textarea></label>
+      <button type="submit" class="btn btn-blue">Send Message</button>
+      <p class="form-msg" id="formMsg" role="status"></p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-fb" viewBox="0 0 24 24"><path d="M13.5 21v-8h2.7l.5-3.2h-3.2V7.9c0-.9.4-1.6 1.7-1.6H17V3.5c-.3 0-1.3-.2-2.4-.2-2.5 0-4.1 1.5-4.1 4.2v2.3H7.8V13h2.7v8z" fill="currentColor"/></symbol>
+    <symbol id="i-ig" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.2" cy="6.8" r="1.2" fill="currentColor"/></symbol>
+    <symbol id="i-pt" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M11 17l1.6-7M10.2 13.8c-.6-2 .4-4.3 2.6-4.3 1.600 0 2.600 1.100 2.600 2.500 0 1.700-1 3-2.300 3-.7 0-1.200-.5-1.200-1.100" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+  </svg>
+  <div class="container">
+    <div class="follow">
+      <div><h3>Follow NexaFind</h3><p>New finds and deals land on our socials first.</p></div>
+      <!-- Paste your own links inside each href below -->
+      <div class="socials">
+        <a class="soc fb" href="#" target="_blank" rel="noopener" aria-label="NexaFind on Facebook"><svg class="ico"><use href="#i-fb"/></svg></a>
+        <a class="soc ig" href="#" target="_blank" rel="noopener" aria-label="NexaFind on Instagram"><svg class="ico"><use href="#i-ig"/></svg></a>
+        <a class="soc pt" href="#" target="_blank" rel="noopener" aria-label="NexaFind on Pinterest"><svg class="ico"><use href="#i-pt"/></svg></a>
+      </div>
+    </div>
+  </div>
+  <div class="container foot-grid">
+    <div><a href="#home" class="logo"><span class="logo-mark">N</span>Nexa<b>Find</b></a><p>Smart Products. Better Choices. A curated home for the best finds in home, kitchen, fashion, beauty and tech.</p></div>
+    <div><h4>Explore</h4><a href="#categories">Categories</a><a href="#trending">Trending</a><a href="#deals">Deals</a><a href="#reviews">Reviews</a></div>
+    <div><h4>Company</h4><a href="#why">Why NexaFind</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></div>
+    <div><h4>Disclosure</h4><p class="small">Some links may earn us a commission at no extra cost to you.</p></div>
+  </div>
+  <div class="container copy"><span>© <span id="year"></span> NexaFind. All rights reserved.</span><a href="#home">Back to top</a></div>
+</footer>
+
+<button class="to-top" id="toTop" aria-label="Scroll to top"><svg class="ico"><use href="#i-up"/></svg></button>
+
+<script>
+'use strict';
+
+const CATS = ['All', 'Home', 'Kitchen', 'Fashion', 'Beauty', 'Technology', 'Lifestyle'];
+let activeCat = 'All', query = '';
+
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = s => s.replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+/* ---------- Loader ---------- */
+window.addEventListener('load', () => setTimeout(() => $('#loader').classList.add('done'), 900));
+
+/* ---------- Theme ---------- */
+const root = document.documentElement;
+function setTheme(t) {
+  root.dataset.theme = t;
+  $('#themeIcon').setAttribute('href', t === 'dark' ? '#i-sun' : '#i-moon');
+  try { localStorage.setItem('nf-theme', t); } catch (e) {}
+}
+let saved = null;
+try { saved = localStorage.getItem('nf-theme'); } catch (e) {}
+setTheme(saved || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
+$('#themeToggle').addEventListener('click', () => setTheme(root.dataset.theme === 'dark' ? 'light' : 'dark'));
+
+/* ---------- Mobile menu ---------- */
+const links = $('#navLinks'), menuBtn = $('#menuBtn');
+menuBtn.addEventListener('click', () => {
+  const open = links.classList.toggle('open');
+  menuBtn.setAttribute('aria-expanded', open);
+});
+$$('#navLinks a').forEach(a => a.addEventListener('click', () => { links.classList.remove('open'); menuBtn.setAttribute('aria-expanded', 'false'); }));
+
+/* ---------- Products: render, filter, search ---------- */
+function renderFilters() {
+  $('#filters').innerHTML = CATS.map(c => `<button class="chip${c === activeCat ? ' on' : ''}" data-c="${c}">${c}</button>`).join('');
+}
+function renderProducts() {
+  const q = query.trim().toLowerCase();
+  let shown = 0;
+  $$('#productGrid .card').forEach(c => {
+    const ok = (activeCat === 'All' || c.dataset.cat === activeCat) && (!q || c.textContent.toLowerCase().includes(q));
+    c.hidden = !ok;
+    if (ok) shown++;
+  });
+  $('#emptyMsg').hidden = shown > 0;
+}
+$('#filters').addEventListener('click', e => {
+  const b = e.target.closest('.chip'); if (!b) return;
+  activeCat = b.dataset.c; renderFilters(); renderProducts();
+});
+$('#searchInput').addEventListener('input', e => {
+  query = e.target.value; activeCat = 'All'; renderFilters(); renderProducts();
+});
+$('#searchForm').addEventListener('submit', e => {
+  e.preventDefault();
+  $('#trending').scrollIntoView({ behavior: 'smooth' });
+});
+$$('.cat').forEach(c => c.addEventListener('click', () => {
+  activeCat = c.dataset.cat; query = ''; $('#searchInput').value = '';
+  renderFilters(); renderProducts();
+}));
+renderFilters(); renderProducts();
+
+/* ---------- Navbar, active link, scroll-to-top ---------- */
+const nav = $('#navbar'), topBtn = $('#toTop');
+const sections = $$('main section[id]'), navAnchors = $$('#navLinks a');
+function onScroll() {
+  const y = window.scrollY;
+  nav.classList.toggle('stuck', y > 40);
+  topBtn.classList.toggle('show', y > 500);
+  let cur = '';
+  sections.forEach(s => { if (y >= s.offsetTop - 140) cur = s.id; });
+  navAnchors.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + cur));
+}
+window.addEventListener('scroll', onScroll, { passive: true });
+onScroll();
+topBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+/* ---------- Scroll reveal ---------- */
+const io = new IntersectionObserver(es => es.forEach(en => {
+  if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+}), { threshold: .15 });
+$$('.reveal').forEach((el, i) => { el.style.transitionDelay = (i % 4) * 90 + 'ms'; io.observe(el); });
+
+/* ---------- FAQ accordion ---------- */
+$$('.faq-q').forEach(btn => btn.addEventListener('click', () => {
+  const item = btn.parentElement, ans = $('.faq-a', item), open = !item.classList.contains('open');
+  $$('.faq-item.open').forEach(o => { o.classList.remove('open'); $('.faq-a', o).style.maxHeight = null; $('.faq-q', o).setAttribute('aria-expanded', 'false'); });
+  if (open) { item.classList.add('open'); ans.style.maxHeight = ans.scrollHeight + 'px'; btn.setAttribute('aria-expanded', 'true'); }
+}));
+
+/* ---------- Deal countdown (resets every 7 days from first visit) ---------- */
+let end = Date.now() + 5 * 864e5;
+try {
+  end = +localStorage.getItem('nf-deal') || end;
+  if (end < Date.now()) end = Date.now() + 7 * 864e5;
+  localStorage.setItem('nf-deal', end);
+} catch (e) {}
+function tick() {
+  let d = Math.max(0, end - Date.now());
+  const p = n => String(n).padStart(2, '0');
+  $('#tD').textContent = p(Math.floor(d / 864e5));
+  $('#tH').textContent = p(Math.floor(d % 864e5 / 36e5));
+  $('#tM').textContent = p(Math.floor(d % 36e5 / 6e4));
+  $('#tS').textContent = p(Math.floor(d % 6e4 / 1e3));
+}
+tick(); setInterval(tick, 1000);
+
+/* ---------- Contact form validation ---------- */
+$('#contactForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const f = e.target, msg = $('#formMsg');
+  let ok = true;
+  $$('input,textarea', f).forEach(i => {
+    const bad = !i.value.trim() || (i.type === 'email' && !/^\S+@\S+\.\S+$/.test(i.value));
+    i.classList.toggle('err', bad); if (bad) ok = false;
+  });
+  if (!ok) { msg.style.color = '#d33'; msg.textContent = 'Please complete every field with a valid email address.'; return; }
+  msg.style.color = 'var(--gold)';
+  msg.textContent = 'Thanks! Your message is ready to send. Connect this form to your email service to receive it.';
+  f.reset();
+});
+
+$('#year').textContent = new Date().getFullYear();
+
+</script>
+</body>
+</html>
